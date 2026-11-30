@@ -285,3 +285,95 @@ style.textContent = `
   .project-card { transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.35s cubic-bezier(0.25,0.46,0.45,0.94); }
 `;
 document.head.appendChild(style);
+
+/* ==========================================
+   HRS GOOGLE FORM FLOATING ENQUIRY
+   Works on all website pages
+========================================== */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  const googleFormURL =
+    'https://docs.google.com/forms/d/e/1FAIpQLScguSMympiYuGTHE36JrZ9JJlWjK8-3wIyAk2rgLnGj-Lwc6A/viewform?embedded=true';
+
+  // Avoid duplicate buttons
+  if (document.querySelector('.hrs-enquiry-float')) return;
+
+  // Floating button
+  const enquiryButton = document.createElement('button');
+  enquiryButton.className = 'hrs-enquiry-float';
+  enquiryButton.type = 'button';
+  enquiryButton.setAttribute('aria-label', 'Open enquiry form');
+
+  enquiryButton.innerHTML = `
+    <span class="hrs-enquiry-icon">✎</span>
+    <span>Enquire Now</span>
+  `;
+
+  // Popup overlay
+  const overlay = document.createElement('div');
+  overlay.className = 'hrs-enquiry-overlay';
+  overlay.setAttribute('aria-hidden', 'true');
+
+  overlay.innerHTML = `
+    <div class="hrs-enquiry-modal" role="dialog"
+         aria-modal="true" aria-labelledby="hrs-form-title">
+
+      <div class="hrs-enquiry-header">
+        <h3 id="hrs-form-title">HRS – Project Enquiry</h3>
+
+        <button class="hrs-enquiry-close"
+                type="button"
+                aria-label="Close enquiry form">
+          &times;
+        </button>
+      </div>
+
+      <iframe
+        class="hrs-enquiry-frame"
+        title="HRS Google Enquiry Form"
+        loading="lazy"
+        src="${googleFormURL}">
+      </iframe>
+
+    </div>
+  `;
+
+  document.body.appendChild(enquiryButton);
+  document.body.appendChild(overlay);
+
+  const closeButton =
+    overlay.querySelector('.hrs-enquiry-close');
+
+  function openEnquiry() {
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
+
+  function closeEnquiry() {
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    enquiryButton.focus();
+  }
+
+  enquiryButton.addEventListener('click', openEnquiry);
+
+  closeButton.addEventListener('click', closeEnquiry);
+
+  overlay.addEventListener('click', function (event) {
+    if (event.target === overlay) {
+      closeEnquiry();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' &&
+        overlay.classList.contains('active')) {
+      closeEnquiry();
+    }
+  });
+
+});

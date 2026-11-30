@@ -1536,3 +1536,116 @@ body {
   .service-detail:nth-child(even) .service-detail-text,
   .service-detail:nth-child(even) .service-detail-img { order: unset; }
 }
+
+/* ==========================================
+   HRS FLOATING GOOGLE ENQUIRY BUTTON
+========================================== */
+
+.hrs-enquiry-float {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 23px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #d9b65c, #b99338);
+  color: #101e34;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+  transition: all 0.3s ease;
+}
+
+.hrs-enquiry-float:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+
+.hrs-enquiry-icon {
+  font-size: 19px;
+}
+
+.hrs-enquiry-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 14, 28, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.hrs-enquiry-overlay.active {
+  display: flex;
+}
+
+.hrs-enquiry-modal {
+  width: 100%;
+  max-width: 650px;
+  height: min(780px, 90vh);
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.hrs-enquiry-header {
+  background: #0b1930;
+  color: white;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hrs-enquiry-header h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #fff;
+}
+
+.hrs-enquiry-close {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+.hrs-enquiry-frame {
+  width: 100%;
+  flex: 1;
+  border: 0;
+  background: white;
+}
+
+@media (max-width: 600px) {
+  .hrs-enquiry-float {
+    right: 14px;
+    bottom: 18px;
+    padding: 13px 18px;
+    font-size: 13px;
+  }
+
+  .hrs-enquiry-modal {
+    height: 90vh;
+    border-radius: 12px;
+  }
+
+  .hrs-enquiry-overlay {
+    padding: 10px;
+  }
+}
